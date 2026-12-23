@@ -6,6 +6,7 @@ const { buildSync } = require("esbuild");
 const { text } = buildSync({
   stdin: {
     contents: `
+      export { DefaultSettings } from "./src/settings";
       export { default as Plugin } from "./src/main";
       export { queueFilename } from "./src/helpers/str-utils";
       export { MarkdownTableRow } from "./src/markdown";
@@ -37,6 +38,12 @@ new Function("module", "require", text)(pluginModule, (name) =>
   name === "obsidian" ? api : require(name)
 );
 const { Plugin, queueFilename, MarkdownTableRow } = pluginModule.exports;
+
+test("default queue path is lowercase", () => {
+  const plugin = new Plugin({});
+  plugin.settings = pluginModule.exports.DefaultSettings;
+  assert.equal(plugin.getDefaultQueuePath(), "iw-queues/iw-queue.md");
+});
 
 test("queue names preserve trailing d, m and dots", () => {
   for (const name of ["Mind", "Album", "A.b", "Mind.md"])

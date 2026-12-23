@@ -1,13 +1,13 @@
 {
   "queueTagMap": {
-    "IW-Queue": [
+    "iw-queue": [
       "iw"
     ]
   },
   "defaultPriorityMin": 10,
   "defaultPriorityMax": 50,
-  "queueFolderPath": "IW-Queues",
-  "queueFileName": "IW-Queue.md",
+  "queueFolderPath": "iw-queues",
+  "queueFileName": "iw-queue.md",
   "defaultQueueType": "afactor",
   "skipAddNoteWindow": false,
   "autoAddNewNotes": false,

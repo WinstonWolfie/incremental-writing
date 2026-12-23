@@ -219,7 +219,7 @@ export class IWSettingsTab extends PluginSettingTab {
       )
       .addTextArea((textArea) => {
         textArea.setPlaceholder(
-          "Example:\nIW-Queue=iw,writing\nTasks=tasks,todo"
+          "Example:\niw-queue=iw,writing\ntasks=tasks,todo"
         );
         const currentValue = Object.entries(settings.queueTagMap)
           .map(
