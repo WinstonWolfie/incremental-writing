@@ -28,8 +28,8 @@ export class DateParser extends ObsidianUtilsBase {
     if (d1.isValid()) return d1;
 
     let d2 = this.parseDateAsNatural(dateString);
-    if (d2.isValid()) return d2;
+    if (d2?.isValid()) return d2;
 
-    return new Date("1970-01-01");
+    return null;
   }
 }

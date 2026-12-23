@@ -1,3 +1,4 @@
+import { queueFilename } from "../helpers/str-utils";
 import "../helpers/number-utils";
 import {
   TextComponent,
@@ -9,7 +10,6 @@ import IW from "../main";
 import { ModalBase } from "./modal-base";
 import { LogTo } from "../logger";
 import "../helpers/date-utils";
-import "../helpers/str-utils";
 import { AFactorScheduler, Scheduler, SimpleScheduler } from "src/scheduler";
 
 export class CreateQueueModal extends ModalBase {
@@ -111,7 +111,7 @@ export class CreateQueueModal extends ModalBase {
       return;
     }
 
-    const queueNameWithExt = queueName.withExtension(".md");
+    const queueNameWithExt = queueFilename(queueName);
     const queueFile = normalizePath(
       [this.plugin.settings.queueFolderPath, queueNameWithExt].join("/")
     );

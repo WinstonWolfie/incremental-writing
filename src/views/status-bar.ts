@@ -1,5 +1,4 @@
 import { MarkdownTableRow } from "../markdown";
-import "../helpers/str-utils";
 import { normalizePath, parseLinktext } from "obsidian";
 import IW from "../main";
 import path from "path";
@@ -41,7 +40,7 @@ export class StatusBar {
     const normalized = normalizePath(queuePath);
     const name = path
       .relative(this.plugin.settings.queueFolderPath, normalized)
-      .rtrim(".md");
+      .replace(/\.md$/i, "");
     this.queueText.innerText =
       name && name.length > 0 ? "Queue: " + name : "Queue: None";
   }

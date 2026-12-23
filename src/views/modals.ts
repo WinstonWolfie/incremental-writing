@@ -1,3 +1,4 @@
+import { queueFilename } from "../helpers/str-utils";
 import {
   normalizePath,
   TFolder,
@@ -124,7 +125,7 @@ abstract class ReviewModal extends ModalBase {
             this.plugin.settings.queueFolderPath,
             this.plugin.queue.queuePath
           )
-        : this.inputQueueField.getValue().withExtension(".md");
+        : queueFilename(this.inputQueueField.getValue());
 
     return normalizePath(
       [this.plugin.settings.queueFolderPath, queue].join("/")
@@ -233,8 +234,7 @@ export class ReviewBlockModal extends ReviewModal {
   }
 
   getCurrentLineNumber(): number | null {
-    return (this.app.workspace.activeLeaf
-      .view as MarkdownView).editor?.getCursor()?.line;
+    return this.app.workspace.getActiveViewOfType(MarkdownView)?.editor?.getCursor()?.line;
   }
 
   async addToOutstanding() {

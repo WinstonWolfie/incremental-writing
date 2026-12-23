@@ -48,7 +48,7 @@ export class LinkEx extends ObsidianUtilsBase {
   }
 
   getLinksIn(file: TFile): string[] {
-    const links = this.app.metadataCache.getFileCache(file).links ?? [];
+    const links = this.app.metadataCache.getFileCache(file)?.links ?? [];
     const linkPaths = links
       .map((link) => this.createAbsoluteLink(link.link, file.path))
       .filter((x) => x !== null && x.length > 0);

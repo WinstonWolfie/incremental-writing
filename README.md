@@ -1,5 +1,15 @@
 # Incremental Writing Plugin for Obsidian
 
+## Desktop compatibility fork
+
+Version 0.4.2 targets Obsidian 1.16.2. This fork keeps the original plugin ID and queue format. Back up your queues before upgrading.
+
+With Node.js 22, run `npm ci`, `npm test` and `npm run build`. Disable Incremental Writing and copy only `main.js` and `manifest.json` into `.obsidian/plugins/obsidian-incremental-writing/` in your vault. Keep your existing `data.json`. Restart Obsidian and enable the plugin.
+
+The tests use a simulated vault. Bulk adding search results depends on the internal layout of the core Search plugin.
+
+## Original project
+
 This plugin allows you to do [incremental writing](https://supermemo.guru/wiki/Incremental_writing) in Obsidian. In incremental writing you add notes and blocks from your Obsidian vault to prioritised queues to be reviewed incrementally over time.
 
 If you are interested in learning more about this plugin and incremental writing in general, here are some resources you may find useful:

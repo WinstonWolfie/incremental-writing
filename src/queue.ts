@@ -28,14 +28,14 @@ export class Queue {
     let table = await this.loadTable();
     if (!table || !table.hasReps()) {
       LogTo.Debug("No repetitions!", true);
-      if (table.removeDeleted) await this.writeQueueTable(table);
+      if (table?.removedDeleted) await this.writeQueueTable(table);
       return;
     }
 
     let curRep = table.currentRep();
     if (!curRep.isDue()) {
       LogTo.Debug("No due repetition to dismiss.", true);
-      if (table.removeDeleted) await this.writeQueueTable(table);
+      if (table?.removedDeleted) await this.writeQueueTable(table);
       return;
     }
 
@@ -66,7 +66,7 @@ export class Queue {
   async goToCurrentRep() {
     let table = await this.loadTable();
     if (!table || !table.hasReps()) {
-      if (table.removeDeleted) await this.writeQueueTable(table);
+      if (table?.removedDeleted) await this.writeQueueTable(table);
       LogTo.Console("No more repetitions!", true);
       return;
     }
@@ -78,14 +78,14 @@ export class Queue {
       LogTo.Console("No more repetitions!", true);
     }
 
-    if (table.removeDeleted) await this.writeQueueTable(table);
+    if (table?.removedDeleted) await this.writeQueueTable(table);
   }
 
   async nextRepetition(): Promise<boolean> {
     const table = await this.loadTable();
     if (!table || !table.hasReps()) {
       LogTo.Console("No more repetitions!", true);
-      if (table.removeDeleted) await this.writeQueueTable(table);
+      if (table?.removedDeleted) await this.writeQueueTable(table);
       return false;
     }
 
@@ -95,7 +95,7 @@ export class Queue {
     // Not due; don't schedule or load
     if (currentRep && !currentRep.isDue()) {
       LogTo.Debug("No more repetitions!", true);
-      if (table.removeDeleted) await this.writeQueueTable(table);
+      if (table?.removedDeleted) await this.writeQueueTable(table);
       return false;
     }
 
@@ -151,7 +151,7 @@ export class Queue {
         continue;
       }
 
-      if (row.link.contains("|") || row.notes.contains("|")) {
+      if (row.link.includes("|") || row.notes.includes("|")) {
         LogTo.Console(
           `Skipping ${row.link} because it contains a pipe character.`,
           true

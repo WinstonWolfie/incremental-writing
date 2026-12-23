@@ -130,7 +130,7 @@ export default class IW extends Plugin {
           const newQueueTags = newTags
             .map((tag) => tag.substr(1))
             .filter((tag) =>
-              Object.values(queueTagMap).some((arr) => arr.contains(tag))
+              Object.values(queueTagMap).some((arr) => arr.includes(tag))
             );
 
           LogTo.Debug("New Queue Tags: " + newQueueTags.toString());
@@ -138,7 +138,7 @@ export default class IW extends Plugin {
             const addToQueueFiles = queueFiles
               .filter((f) => queueTagMap[f.name.substr(0, f.name.length - 3)])
               .filter((f) =>
-                queueTagMap[f.name.substr(0, f.name.length - 3)].contains(
+                queueTagMap[f.name.substr(0, f.name.length - 3)].includes(
                   queueTag
                 )
               );
@@ -153,6 +153,7 @@ export default class IW extends Plugin {
               const date = this.dates.parseDate(
                 this.settings.defaultFirstRepDate
               );
+              if (!date) return;
               const row = new MarkdownTableRow(link, priority, "", 1, date);
               await queue.add(row);
             }
@@ -190,37 +191,38 @@ export default class IW extends Plugin {
     }
   }
 
-  async getSearchLeafView() {
-    return this.app.workspace.getLeavesOfType("search")[0]?.view;
+  private searchButton?: ButtonComponent;
+
+  private getSearchView() {
+    const leaf = this.app.workspace.getLeavesOfType("search")[0];
+    return leaf && !leaf.isDeferred ? leaf.view : undefined;
   }
 
-  async getFound() {
-    const view = await this.getSearchLeafView();
-    if (!view) {
-      LogTo.Console("Failed to get search leaf view.");
-      return [];
-    }
-    // @ts-ignore
-    return Array.from(view.dom.resultDomLookup.keys());
-  }
-
-  async addSearchButton() {
-    const view = await this.getSearchLeafView();
-    if (!view) {
-      LogTo.Console("Failed to add button to the search pane.");
-      return;
-    }
-    (<any>view).addToQueueButton = new ButtonComponent(
-      view.containerEl.children[0].firstChild as HTMLElement
-    )
+  private addSearchButton = () => {
+    const container = this.getSearchView()?.containerEl;
+    const host = container?.querySelector<HTMLElement>(
+      ".search-input-container, .nav-buttons-container"
+    );
+    if (host && this.searchButton?.buttonEl.parentElement === host) return;
+    this.searchButton?.buttonEl.remove();
+    this.searchButton = undefined;
+    if (!host) return;
+    this.searchButton = new ButtonComponent(host)
       .setClass("nav-action-button")
-      .setIcon("sheets-in-box")
+      .setIcon("list-plus")
       .setTooltip("Add to IW Queue")
-      .onClick(async () => await this.addSearchResultsToQueue());
-  }
+      .onClick(() => this.addSearchResultsToQueue());
+  };
 
   async getSearchResults(): Promise<TFile[]> {
-    return (await this.getFound()) as TFile[];
+    // The core search plugin does not expose a public results API.
+    const view = this.getSearchView() as {
+      dom?: { resultDomLookup?: Map<TFile, unknown> };
+    };
+    const results = view?.dom?.resultDomLookup;
+    return Array.from(results?.keys?.() ?? []).filter(
+      (file) => file instanceof TFile && file.extension === "md"
+    );
   }
 
   async addSearchResultsToQueue() {
@@ -375,11 +377,11 @@ export default class IW extends Plugin {
 
             const selectedLinks = Array.from(
               links
-                .filter((link) => selection.contains(link.original))
+                .filter((link) => selection.includes(link.original))
                 .map((link) =>
                   this.links.createAbsoluteLink(link.link, file.path)
                 )
-                .filter((link) => link !== null && link.length > 0)
+                .filter((link) => link != null && link.length > 0)
                 .reduce((set, link) => set.add(link), new Set<string>())
             );
 
@@ -439,7 +441,7 @@ export default class IW extends Plugin {
       id: "note-add-iw-queue",
       name: "Add note to queue.",
       checkCallback: (checking: boolean) => {
-        if (this.files.getActiveNoteFile() !== null) {
+        if (this.files.getActiveNoteFile() != null) {
           if (!checking) {
             new ReviewNoteModal(this).open();
           }
@@ -476,7 +478,7 @@ export default class IW extends Plugin {
       name: "Add links within note to queue.",
       checkCallback: (checking: boolean) => {
         const file = this.files.getActiveNoteFile();
-        if (file !== null) {
+        if (file != null) {
           if (!checking) {
             const links = this.links.getLinksIn(file);
             if (links && links.length > 0) {
@@ -522,6 +524,12 @@ export default class IW extends Plugin {
       await this.loadQueue(queuePath);
       this.createTagMap();
       this.checkTagsOnModified();
+      this.registerEvent(
+        this.app.workspace.on("layout-change", this.addSearchButton)
+      );
+      this.registerEvent(
+        this.app.workspace.on("active-leaf-change", this.addSearchButton)
+      );
       this.addSearchButton();
       this.autoAddNewNotesOnCreate();
     });
@@ -536,7 +544,7 @@ export default class IW extends Plugin {
           menu.addItem((item) => {
             item
               .setTitle(`Add File to IW Queue`)
-              .setIcon("sheets-in-box")
+              .setIcon("list-plus")
               .onClick((_) => {
                 new ReviewFileModal(this, file.path).open();
               });
@@ -545,7 +553,7 @@ export default class IW extends Plugin {
           menu.addItem((item) => {
             item
               .setTitle(`Add Folder to IW Queue`)
-              .setIcon("sheets-in-box")
+              .setIcon("list-plus")
               .onClick((_) => {
                 const pairs = this.app.vault
                   .getMarkdownFiles()
@@ -571,28 +579,11 @@ export default class IW extends Plugin {
     );
   }
 
-  async removeSearchButton() {
-    let searchView = await this.getSearchLeafView();
-    let btn = (<any>searchView)?.addToQueueButton;
-    if (btn) {
-      btn.buttonEl?.remove();
-      btn = null;
-    }
-  }
-
-  unsubscribeFromEvents() {
-    for (let e of [
-      this.autoAddNewNotesOnCreateEvent,
-      this.checkTagsOnModifiedEvent,
-    ]) {
-      this.app.vault.offref(e);
-      e = undefined;
-    }
-  }
-
-  async onunload() {
-    LogTo.Console("Disabled and unloaded.");
-    await this.removeSearchButton();
-    this.unsubscribeFromEvents();
+  onunload() {
+    this.searchButton?.buttonEl.remove();
+    if (this.autoAddNewNotesOnCreateEvent)
+      this.app.vault.offref(this.autoAddNewNotesOnCreateEvent);
+    if (this.checkTagsOnModifiedEvent)
+      this.app.vault.offref(this.checkTagsOnModifiedEvent);
   }
 }

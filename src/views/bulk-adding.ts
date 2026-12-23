@@ -1,3 +1,4 @@
+import { queueFilename } from "../helpers/str-utils";
 import {
   normalizePath,
   TFolder,
@@ -14,7 +15,6 @@ import { MarkdownTableRow } from "../markdown";
 import { LogTo } from "../logger";
 import "../helpers/number-utils.ts";
 import "../helpers/date-utils.ts";
-import "../helpers/str-utils.ts";
 import { NaturalDateSuggest } from "./date-suggest";
 import path from "path";
 
@@ -73,7 +73,7 @@ export class BulkAdderModal extends ModalBase {
             this.plugin.settings.queueFolderPath,
             this.plugin.queue.queuePath
           )
-        : this.queueComponent.getValue().withExtension(".md");
+        : queueFilename(this.queueComponent.getValue());
 
     return normalizePath(
       [this.plugin.settings.queueFolderPath, queue].join("/")
@@ -219,7 +219,7 @@ export class BulkAdderModal extends ModalBase {
       return;
     }
 
-    if (!(dateMin.isValid() && dateMax.isValid() && dateMin <= dateMax)) {
+    if (!(dateMin?.isValid() && dateMax?.isValid() && dateMin <= dateMax)) {
       LogTo.Debug("Date data is invalid!", true);
       return;
     }
