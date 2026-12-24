@@ -1,12 +1,51 @@
-# Incremental Writing Plugin for Obsidian
+# Incremental Writing for Obsidian
 
-## Desktop compatibility fork
+Add notes and blocks to a queue and review them over time. This fork supports **Obsidian desktop 1.16.0 or later** and targets 1.16.2.
 
-Version 0.4.2 targets Obsidian 1.16.2. This fork keeps the original plugin ID and queue format. Back up your queues before upgrading.
+## Install
 
-With Node.js 22, run `npm ci`, `npm test` and `npm run build`. Disable Incremental Writing and copy only `main.js` and `manifest.json` into `.obsidian/plugins/obsidian-incremental-writing/` in your vault. Keep your existing `data.json`. Restart Obsidian and enable the plugin.
+**[Download Incremental Writing 0.4.2 (.zip)](https://github.com/WinstonWolfie/incremental-writing/releases/download/0.4.2/obsidian-incremental-writing.zip)** ? [All releases](https://github.com/WinstonWolfie/incremental-writing/releases)
 
-The tests use a simulated vault. Bulk adding search results depends on the internal layout of the core Search plugin.
+The linked ZIP is ready to use. GitHub?s green **Code ? Download ZIP** button downloads source code that requires a build. If you already have Incremental Writing, follow [Upgrade](#upgrade) below.
+
+1. Extract the ZIP. Find the folder named `obsidian-incremental-writing` that directly contains `main.js` and `manifest.json`.
+2. Open your vault folder in your file manager. Open `.obsidian`, then open or create the `plugins` folder. If `.obsidian` is hidden, enable **View ? Show ? Hidden items** in Windows Explorer or press **Cmd+Shift+.** in Finder.
+3. Copy the entire `obsidian-incremental-writing` folder into `plugins`. Check that your files look like this, with only one plugin folder level.
+
+   ```text
+   Your vault/
+   ??? .obsidian/
+       ??? plugins/
+           ??? obsidian-incremental-writing/
+               ??? main.js
+               ??? manifest.json
+   ```
+
+4. Restart Obsidian. Open **Settings ? Community plugins**, enable community plugins if prompted, and turn on **Incremental Writing** under installed plugins.
+
+## Try it
+
+Open a Markdown note, press **Ctrl+P** (**Cmd+P** on macOS), and run **Incremental Writing: Add note to queue**. Accept the defaults and click **Add to Queue**. Run **Incremental Writing: Open queue in current pane** and look for your note in `iw-queues/iw-queue.md`.
+
+If the commands are missing, check that you enabled the plugin in the same vault and that the files match the folder layout above.
+
+## Upgrade
+
+This fork shares the original plugin ID. Back up your queues, disable Incremental Writing, and replace only `main.js` and `manifest.json` in the existing plugin folder. Keep your `data.json` settings file. Restart Obsidian and re-enable the plugin.
+
+If your existing queue is `IW-Queues/IW-Queue.md`, set the queue folder and filename in the plugin settings to match it before adding notes. New installations use lowercase names.
+
+## Build from source (optional)
+
+With Node.js 22 installed, run these commands from the repository root.
+
+```sh
+npm ci
+npm test
+npm run build
+```
+
+Copy the generated `main.js` and the repository?s `manifest.json` into the plugin folder shown above. The tests use a simulated vault.
 
 ## Original project
 
@@ -32,7 +71,6 @@ If you would like to support my work, I have a [Patreon page](https://www.patreo
 ### Notes
 
 - This plugin adds a button to the search pane using private Obsidian APIs which could cause the plugin to break when Obsidian updates until I have time to fix it.
-- The Obsidian API is in early alpha so this plugin could break (temporarily) after an update.
 - I strongly recommend installing the [Natural Language Dates](https://github.com/argenos/nldates-obsidian) plugin alongside this plugin because it allows you to use natural language when you are asked to provide a date eg. "tomorrow" or "in two weeks", rather than having to type out a date like "2020-02-02".
 - This plugin is not supported on mobile! (yet)
 
