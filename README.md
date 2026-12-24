@@ -4,24 +4,24 @@ Add notes and blocks to a queue and review them over time. This fork supports **
 
 ## Install
 
-**[Download Incremental Writing 0.4.2 (.zip)](https://github.com/WinstonWolfie/incremental-writing/releases/download/0.4.2/obsidian-incremental-writing.zip)** ? [All releases](https://github.com/WinstonWolfie/incremental-writing/releases)
+**[Download Incremental Writing 0.4.2 (.zip)](https://github.com/WinstonWolfie/incremental-writing/releases/download/0.4.2/obsidian-incremental-writing.zip)** · [All releases](https://github.com/WinstonWolfie/incremental-writing/releases)
 
-The linked ZIP is ready to use. GitHub?s green **Code ? Download ZIP** button downloads source code that requires a build. If you already have Incremental Writing, follow [Upgrade](#upgrade) below.
+The linked ZIP is ready to use. GitHub's green **Code → Download ZIP** button downloads source code that requires a build. If you already have Incremental Writing, follow [Upgrade](#upgrade) below.
 
 1. Extract the ZIP. Find the folder named `obsidian-incremental-writing` that directly contains `main.js` and `manifest.json`.
-2. Open your vault folder in your file manager. Open `.obsidian`, then open or create the `plugins` folder. If `.obsidian` is hidden, enable **View ? Show ? Hidden items** in Windows Explorer or press **Cmd+Shift+.** in Finder.
+2. Open your vault folder in your file manager. Open `.obsidian`, then open or create the `plugins` folder. If `.obsidian` is hidden, enable **View → Show → Hidden items** in Windows Explorer or press **Cmd+Shift+.** in Finder.
 3. Copy the entire `obsidian-incremental-writing` folder into `plugins`. Check that your files look like this, with only one plugin folder level.
 
    ```text
    Your vault/
-   ??? .obsidian/
-       ??? plugins/
-           ??? obsidian-incremental-writing/
-               ??? main.js
-               ??? manifest.json
+   └── .obsidian/
+       └── plugins/
+           └── obsidian-incremental-writing/
+               ├── main.js
+               └── manifest.json
    ```
 
-4. Restart Obsidian. Open **Settings ? Community plugins**, enable community plugins if prompted, and turn on **Incremental Writing** under installed plugins.
+4. Restart Obsidian. Open **Settings → Community plugins**, enable community plugins if prompted, and turn on **Incremental Writing** under installed plugins.
 
 ## Try it
 
@@ -45,7 +45,7 @@ npm test
 npm run build
 ```
 
-Copy the generated `main.js` and the repository?s `manifest.json` into the plugin folder shown above. The tests use a simulated vault.
+Copy the generated `main.js` and the repository's `manifest.json` into the plugin folder shown above. The tests use a simulated vault.
 
 ## Original project
 
