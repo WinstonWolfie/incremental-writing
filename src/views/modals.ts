@@ -17,7 +17,7 @@ import { MarkdownTableRow } from "../markdown";
 import "../helpers/date-utils";
 import "../helpers/number-utils";
 import { NaturalDateSuggest } from "./date-suggest";
-import path from "path";
+import { relativeQueuePath } from "../helpers/str-utils";
 
 abstract class ReviewModal extends ModalBase {
   protected title: string;
@@ -42,7 +42,7 @@ abstract class ReviewModal extends ModalBase {
 
     contentEl.appendText("Queue: ");
     this.inputQueueField = new TextComponent(contentEl).setPlaceholder(
-      path.relative(
+      relativeQueuePath(
         this.plugin.settings.queueFolderPath,
         this.plugin.queue.queuePath
       )
@@ -65,8 +65,7 @@ abstract class ReviewModal extends ModalBase {
     new NaturalDateSuggest(this.plugin, this.inputFirstRep.inputEl);
     contentEl.createEl("br");
 
-    this.inputFirstRep.inputEl.focus();
-    this.inputFirstRep.inputEl.select();
+    this.focusField(this.inputFirstRep.inputEl);
 
     //
     // Priority
@@ -121,7 +120,7 @@ abstract class ReviewModal extends ModalBase {
   getQueuePath() {
     const queue =
       this.inputQueueField.getValue() === ""
-        ? path.relative(
+        ? relativeQueuePath(
             this.plugin.settings.queueFolderPath,
             this.plugin.queue.queuePath
           )
@@ -229,12 +228,13 @@ export class ReviewBlockModal extends ReviewModal {
       this.customBlockRefInput.inputEl,
       br
     );
-    this.customBlockRefInput.inputEl.focus();
-    this.customBlockRefInput.inputEl.select();
+    this.focusField(this.customBlockRefInput.inputEl);
   }
 
   getCurrentLineNumber(): number | null {
-    return this.app.workspace.getActiveViewOfType(MarkdownView)?.editor?.getCursor()?.line;
+    return this.app.workspace
+      .getActiveViewOfType(MarkdownView)
+      ?.editor?.getCursor()?.line;
   }
 
   async addToOutstanding() {

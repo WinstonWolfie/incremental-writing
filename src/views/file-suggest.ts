@@ -1,7 +1,7 @@
 import { App, TAbstractFile, TFile, TFolder } from "obsidian";
 import { TextInputSuggest } from "./suggest";
 import IW from "../main";
-import path from "path";
+import { relativeQueuePath } from "../helpers/str-utils";
 import { LogTo } from "src/logger";
 
 export class FileSuggest extends TextInputSuggest<TFile> {
@@ -29,7 +29,7 @@ export class FileSuggest extends TextInputSuggest<TFile> {
 
       if (file.extension !== "md") continue;
 
-      const relPath = path.relative(this.folder().path, file.path);
+      const relPath = relativeQueuePath(this.folder().path, file.path);
       if (relPath.includes(inputStr)) files.push(file);
     }
 
@@ -37,11 +37,11 @@ export class FileSuggest extends TextInputSuggest<TFile> {
   }
 
   renderSuggestion(file: TFile, el: HTMLElement): void {
-    el.setText(path.relative(this.plugin.settings.queueFolderPath, file.path));
+    el.setText(relativeQueuePath(this.plugin.settings.queueFolderPath, file.path));
   }
 
   selectSuggestion(file: TFile): void {
-    this.inputEl.value = path.relative(
+    this.inputEl.value = relativeQueuePath(
       this.plugin.settings.queueFolderPath,
       file.path
     );

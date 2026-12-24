@@ -1,7 +1,6 @@
 import { ObsidianUtilsBase } from "./obsidian-utils-base";
 import { App, TFile } from "obsidian";
 import { LogTo } from "src/logger";
-import { EOL } from "os";
 
 export class BlockUtils extends ObsidianUtilsBase {
   constructor(app: App) {
@@ -43,8 +42,8 @@ export class BlockUtils extends ObsidianUtilsBase {
     noteFile: TFile,
     customBlockRef: string = null
   ): Promise<string> {
-    const oldNoteLines =
-      (await this.app.vault.read(noteFile))?.split(/\r?\n/) || [];
+    const original = await this.app.vault.read(noteFile);
+    const oldNoteLines = original.split(/\r?\n/);
 
     const blockRef =
       customBlockRef && customBlockRef.length !== 0
@@ -56,14 +55,17 @@ export class BlockUtils extends ObsidianUtilsBase {
       return null;
     }
 
-    const refs = this.app.metadataCache.getFileCache(noteFile).blocks;
+    const refs = this.app.metadataCache.getFileCache(noteFile)?.blocks;
     if (refs && Object.keys(refs).some((ref) => ref === blockRef)) {
       LogTo.Debug("This block ref is already used in this file.", true);
       return null;
     }
 
     oldNoteLines[lineNumber] = oldNoteLines[lineNumber] + " ^" + blockRef;
-    await this.app.vault.modify(noteFile, oldNoteLines.join(EOL));
+    await this.app.vault.modify(
+      noteFile,
+      oldNoteLines.join(original.includes("\r\n") ? "\r\n" : "\n")
+    );
     return (
       this.app.metadataCache.fileToLinktext(noteFile, "", true) +
       "#^" +

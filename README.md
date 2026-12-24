@@ -1,14 +1,36 @@
 # Incremental Writing for Obsidian
 
-Add notes and blocks to a queue and review them over time. This fork supports **Obsidian desktop 1.16.0 or later** and targets 1.16.2.
+Add notes and blocks to a queue and review them over time. Version **0.5.0** supports desktop, Android, iPhone and iPad with **Obsidian 1.14.4 or later**. Mobile support is new. Tests cover a simulated vault and phone-width browser layouts. Physical device testing is still pending.
 
 ## Install
 
-**[Download Incremental Writing 0.4.2 (.zip)](https://github.com/WinstonWolfie/incremental-writing/releases/download/0.4.2/obsidian-incremental-writing.zip)** · [All releases](https://github.com/WinstonWolfie/incremental-writing/releases)
+**[Download Incremental Writing 0.5.0 (.zip)](https://github.com/WinstonWolfie/incremental-writing/releases/download/0.5.0/obsidian-incremental-writing.zip)** · [All releases](https://github.com/WinstonWolfie/incremental-writing/releases)
+
+[Android, iPhone and iPad](#android-iphone-and-ipad) · [Desktop](#desktop) · [Upgrade](#upgrade) · [Try it](#try-it)
+
+### Android, iPhone and iPad
+
+Use [BRAT](https://github.com/TfTHacker/obsidian42-brat) to install this fork directly from GitHub. This works without opening hidden folders in your phone’s file manager.
+
+1. In the mobile vault, open **Settings → Community plugins**. Turn on community plugins if prompted. Tap **Browse**, search for **BRAT**, then install and enable it.
+2. Open **Settings → BRAT → Add beta plugin**. Paste this repository URL into the plugin field.
+
+   ```text
+   https://github.com/WinstonWolfie/incremental-writing
+   ```
+
+3. Select **Latest** (0.5.0 or newer), then tap **Add plugin**. In **Settings → Community plugins**, check that **Incremental Writing** is enabled.
+4. Open a note and [try the commands](#try-it). If the plugin still says desktop only, check its version. Release 0.4.2 and earlier require an upgrade.
+
+**Android manual option.** If your file manager can access your vault, enable hidden files and follow the [ZIP instructions](#desktop). On iPhone and iPad, use BRAT if Files hides `.obsidian`.
+
+**Sharing a vault with desktop?** If your sync service already copied the plugin, check the installed version before installing again. If only notes sync, install the plugin on each device. Match the queue folder and filename exactly, including capitalization. Let the vault finish syncing before reviewing on another device.
+
+### Desktop
 
 The linked ZIP is ready to use. GitHub's green **Code → Download ZIP** button downloads source code that requires a build. If you already have Incremental Writing, follow [Upgrade](#upgrade) below.
 
-1. Extract the ZIP. Find the folder named `obsidian-incremental-writing` that directly contains `main.js` and `manifest.json`.
+1. Extract the ZIP. Find the folder named `obsidian-incremental-writing` that directly contains `main.js`, `manifest.json` and `styles.css`.
 2. Open your vault folder in your file manager. Open `.obsidian`, then open or create the `plugins` folder. If `.obsidian` is hidden, enable **View → Show → Hidden items** in Windows Explorer or press **Cmd+Shift+.** in Finder.
 3. Copy the entire `obsidian-incremental-writing` folder into `plugins`. Check that your files look like this, with only one plugin folder level.
 
@@ -18,20 +40,24 @@ The linked ZIP is ready to use. GitHub's green **Code → Download ZIP** button 
        └── plugins/
            └── obsidian-incremental-writing/
                ├── main.js
-               └── manifest.json
+               ├── manifest.json
+               └── styles.css
    ```
 
 4. Restart Obsidian. Open **Settings → Community plugins**, enable community plugins if prompted, and turn on **Incremental Writing** under installed plugins.
 
 ## Try it
 
-Open a Markdown note, press **Ctrl+P** (**Cmd+P** on macOS), and run **Incremental Writing: Add note to queue**. Accept the defaults and click **Add to Queue**. Run **Incremental Writing: Open queue in current pane** and look for your note in `iw-queues/iw-queue.md`.
+1. Open a Markdown note. On mobile, open the **Command palette** from the ribbon or use the default pull-down gesture. On desktop, press **Ctrl+P** (**Cmd+P** on macOS).
+2. Run **Incremental Writing: Add note to queue**. Keep the defaults and tap **Add to Queue**.
+3. Run **Incremental Writing: Show queue status** to see the queue name, due count and current entry. This command works without a desktop status bar.
+4. Run **Incremental Writing: Open queue in current pane**. Look for the note in `iw-queues/iw-queue.md`. **Current repetition** opens the first due note. **Next repetition** reschedules it and advances the queue.
 
 If the commands are missing, check that you enabled the plugin in the same vault and that the files match the folder layout above.
 
 ## Upgrade
 
-This fork shares the original plugin ID. Back up your queues, disable Incremental Writing, and replace only `main.js` and `manifest.json` in the existing plugin folder. Keep your `data.json` settings file. Restart Obsidian and re-enable the plugin.
+This fork shares the original plugin ID. Back up your queues. For a BRAT installation, use BRAT to check for plugin updates. For a manual upgrade, disable Incremental Writing and copy `main.js`, `manifest.json` and `styles.css` from the new ZIP into the existing plugin folder. Keep your `data.json` settings file. Restart Obsidian and re-enable the plugin.
 
 If your existing queue is `IW-Queues/IW-Queue.md`, set the queue folder and filename in the plugin settings to match it before adding notes. New installations use lowercase names.
 
@@ -45,7 +71,7 @@ npm test
 npm run build
 ```
 
-Copy the generated `main.js` and the repository's `manifest.json` into the plugin folder shown above. The tests use a simulated vault.
+Copy the generated `main.js` along with `manifest.json` and `styles.css` into the plugin folder shown above. The tests use a simulated vault.
 
 ## Original project
 
@@ -72,7 +98,6 @@ If you would like to support my work, I have a [Patreon page](https://www.patreo
 
 - This plugin adds a button to the search pane using private Obsidian APIs which could cause the plugin to break when Obsidian updates until I have time to fix it.
 - I strongly recommend installing the [Natural Language Dates](https://github.com/argenos/nldates-obsidian) plugin alongside this plugin because it allows you to use natural language when you are asked to provide a date eg. "tomorrow" or "in two weeks", rather than having to type out a date like "2020-02-02".
-- This plugin is not supported on mobile! (yet)
 
 ### Important! Priorities
 

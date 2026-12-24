@@ -2,10 +2,10 @@
   "id": "obsidian-incremental-writing",
   "name": "Incremental Writing",
   "description": "Incrementally review notes and blocks over time.",
-  "isDesktopOnly": true,
-  "version": "0.4.2",
+  "isDesktopOnly": false,
+  "version": "0.5.0",
   "author": "Experimental Learning",
   "authorUrl": "https://github.com/WinstonWolfie/incremental-writing",
   "js": "main.js",
-  "minAppVersion": "1.16.0"
+  "minAppVersion": "1.14.4"
 }

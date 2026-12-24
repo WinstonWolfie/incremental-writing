@@ -42,8 +42,7 @@ export class EditDataModal extends ModalBase {
     new NaturalDateSuggest(this.plugin, this.inputNextRep.inputEl);
     contentEl.createEl("br");
 
-    this.inputNextRep.inputEl.focus();
-    this.inputNextRep.inputEl.select();
+    this.focusField(this.inputNextRep.inputEl);
 
     //
     // Priority
@@ -85,11 +84,6 @@ export class EditDataModal extends ModalBase {
     this.subscribeToEvents();
   }
 
-  async updateStatusBar() {
-    const curRep = (await this.plugin.queue.loadTable())?.currentRep();
-    this.plugin.statusBar.updateCurrentRep(curRep);
-  }
-
   async updateRepData() {
     const dateStr = this.inputNextRep.getValue();
     const date = this.plugin.dates.parseDate(
@@ -119,7 +113,7 @@ export class EditDataModal extends ModalBase {
     this.currentRep.notes = notes;
     await this.plugin.queue.writeQueueTable(this.table);
     LogTo.Debug("Updated repetition data.", true);
-    await this.updateStatusBar();
+    await this.plugin.updateStatusBar();
   }
 
   subscribeToEvents() {

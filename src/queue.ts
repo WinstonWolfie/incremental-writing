@@ -1,8 +1,6 @@
 import { MarkdownTable, MarkdownTableRow } from "./markdown";
 import { LogTo } from "./logger";
 import IW from "./main";
-import matter from "gray-matter";
-import { GrayMatterFile } from "gray-matter";
 import { NextRepScheduler } from "./views/next-rep-schedule";
 
 export class Queue {
@@ -52,15 +50,10 @@ export class Queue {
       return;
     }
 
-    let fm = this.getFrontmatterString(text);
-    let table = new MarkdownTable(this.plugin, fm, text);
+    const table = new MarkdownTable(this.plugin, text);
     table.removeDeleted();
     table.sortReps();
     return table;
-  }
-
-  getFrontmatterString(text: string): GrayMatterFile<string> {
-    return matter(text);
   }
 
   async goToCurrentRep() {
@@ -127,7 +120,7 @@ export class Queue {
       return;
     }
 
-    this.plugin.statusBar.updateCurrentRep(repToLoad);
+    this.plugin.statusBar?.updateCurrentRep(repToLoad);
     LogTo.Console("Loading repetition: " + repToLoad.link, true);
     await this.plugin.app.workspace.openLinkText(repToLoad.link, "", false, {
       active: true,
@@ -185,6 +178,7 @@ export class Queue {
 
   async readQueue(): Promise<string> {
     let queue = this.getQueueAsTFile();
+    if (!queue) return;
     try {
       return await this.plugin.app.vault.read(queue);
     } catch (Exception) {

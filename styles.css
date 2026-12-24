@@ -1,0 +1,15 @@
+.is-mobile .iw-form {
+  overflow-wrap: anywhere;
+}
+
+.is-mobile .iw-form :is(input, select, button) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 4px;
+}
+
+.is-mobile .iw-form input[type="text"] {
+  font-size: 16px;
+}

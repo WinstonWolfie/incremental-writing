@@ -35,8 +35,7 @@ export class NextRepScheduler extends ModalBase {
     new NaturalDateSuggest(this.plugin, this.repDateComponent.inputEl);
     contentEl.createEl("br");
 
-    this.repDateComponent.inputEl.focus();
-    this.repDateComponent.inputEl.select();
+    this.focusField(this.repDateComponent.inputEl);
 
     //
     // Priority

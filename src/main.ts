@@ -1,4 +1,6 @@
 import {
+  Platform,
+  Notice,
   EventRef,
   TFolder,
   Plugin,
@@ -34,7 +36,7 @@ import { CreateQueueModal } from "./views/create-queue";
 
 export default class IW extends Plugin {
   public settings: IWSettings;
-  public statusBar: StatusBar;
+  public statusBar?: StatusBar;
   public queue: Queue;
 
   //
@@ -243,6 +245,7 @@ export default class IW extends Plugin {
   }
 
   async updateStatusBar() {
+    if (!this.statusBar) return;
     const table = await this.queue.loadTable();
     this.statusBar.updateCurrentRep(table?.currentRep());
     this.statusBar.updateCurrentQueue(this.queue.queuePath);
@@ -271,6 +274,29 @@ export default class IW extends Plugin {
 
     //
     // Queue Browsing
+
+    this.addCommand({
+      id: "queue-status",
+      name: "Show queue status",
+      callback: async () => {
+        const queue = this.queue;
+        if (!queue) return;
+        const rows = (await queue.loadTable())?.getReps() ?? [];
+        const due = rows.filter((row) => row.isDue());
+        const next = due.length
+          ? "\nCurrent: " + due[0].link + " (priority " + due[0].priority + ")"
+          : "";
+        new Notice(
+          queue.queuePath +
+            "\n" +
+            due.length +
+            " due / " +
+            rows.length +
+            " total" +
+            next
+        );
+      },
+    });
 
     this.addCommand({
       id: "open-queue-current-pane",
@@ -519,7 +545,7 @@ export default class IW extends Plugin {
 
   subscribeToEvents() {
     this.app.workspace.onLayoutReady(async () => {
-      this.createStatusBar();
+      if (!Platform.isMobile) this.createStatusBar();
       const queuePath = this.getDefaultQueuePath();
       await this.loadQueue(queuePath);
       this.createTagMap();

@@ -34,8 +34,7 @@ export class CreateQueueModal extends ModalBase {
       "Examples: queue, folder/queue"
     );
     contentEl.createEl("br");
-    this.queueNameText.inputEl.focus();
-    this.queueNameText.inputEl.select();
+    this.focusField(this.queueNameText.inputEl);
 
     //
     // Queue Type

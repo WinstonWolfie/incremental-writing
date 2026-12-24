@@ -1,10 +1,9 @@
 import "./helpers/date-utils";
-import { EOL } from "os";
 import "./helpers/number-utils";
 import { LinkEx } from "./helpers/link-utils";
 import { Scheduler, SimpleScheduler, AFactorScheduler } from "./scheduler";
 import IW from "./main";
-import { GrayMatterFile } from "gray-matter";
+import { getFrontMatterInfo, parseYaml } from "obsidian";
 import { LogTo } from "./logger";
 import { markdownTable } from "markdown-table";
 
@@ -15,17 +14,16 @@ export class MarkdownTable {
   rows: MarkdownTableRow[] = [];
   removedDeleted: boolean = false;
 
-  // TODO: just pass the gray matter object, replace text with contents.
-  constructor(plugin: IW, frontMatter?: GrayMatterFile<string>, text?: string) {
+  constructor(plugin: IW, text = "") {
     this.plugin = plugin;
-    this.scheduler = this.createScheduler(frontMatter);
-    if (text) {
-      text = text.trim();
-      let split = text.split(/\r?\n/);
-      let idx = this.findYamlEnd(split);
-      if (idx !== -1)
-        // line after yaml + header
-        this.rows = this.parseRows(split.slice(idx + 1 + 2));
+    const info = getFrontMatterInfo(text);
+    this.scheduler = this.createScheduler(
+      info.exists ? parseYaml(info.frontmatter) : undefined
+    );
+    if (info.exists) {
+      const body = text.slice(info.contentStart).trim();
+      // Skip the table header and alignment row.
+      this.rows = this.parseRows(body.split(/\r?\n/).slice(2));
     }
   }
 
@@ -51,22 +49,7 @@ export class MarkdownTable {
     this.scheduler.schedule(this, rep);
   }
 
-  findYamlEnd(split: string[]) {
-    let ct = 0;
-    let idx = split.findIndex((value) => {
-      if (value === "---") {
-        if (ct === 1) {
-          return true;
-        }
-        ct += 1;
-        return false;
-      }
-    });
-
-    return idx;
-  }
-
-  private createScheduler(frontMatter: GrayMatterFile<string>): Scheduler {
+  private createScheduler(frontMatter?: Record<string, unknown>): Scheduler {
     let scheduler: Scheduler;
 
     // Default
@@ -78,12 +61,12 @@ export class MarkdownTable {
 
     // Specified in YAML
     if (frontMatter) {
-      let schedulerName = frontMatter.data["scheduler"];
+      let schedulerName = frontMatter["scheduler"];
       if (schedulerName && schedulerName === "simple") {
         scheduler = new SimpleScheduler();
       } else if (schedulerName && schedulerName === "afactor") {
-        let afactor = Number(frontMatter.data["afactor"]);
-        let interval = Number(frontMatter.data["interval"]);
+        let afactor = Number(frontMatter["afactor"]);
+        let interval = Number(frontMatter["interval"]);
         scheduler = new AFactorScheduler(afactor, interval);
       }
     }
@@ -175,7 +158,7 @@ export class MarkdownTable {
     if (rows && rows.length > 0) {
       const align = { align: ["l", "r", "l", "r", "r"] };
       return [yaml, markdownTable([this.header, ...rows], align)]
-        .join(EOL)
+        .join("\n")
         .trim();
     } else {
       return yaml.trim();

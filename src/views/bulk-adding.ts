@@ -16,7 +16,7 @@ import { LogTo } from "../logger";
 import "../helpers/number-utils.ts";
 import "../helpers/date-utils.ts";
 import { NaturalDateSuggest } from "./date-suggest";
-import path from "path";
+import { relativeQueuePath } from "../helpers/str-utils";
 
 export class BulkAdderModal extends ModalBase {
   private queuePath: string;
@@ -69,7 +69,7 @@ export class BulkAdderModal extends ModalBase {
   protected getQueuePath() {
     const queue =
       this.queueComponent.getValue() === ""
-        ? path.relative(
+        ? relativeQueuePath(
             this.plugin.settings.queueFolderPath,
             this.plugin.queue.queuePath
           )
@@ -91,7 +91,7 @@ export class BulkAdderModal extends ModalBase {
     contentEl.appendText("Queue: ");
     this.queueComponent = new TextComponent(contentEl)
       .setPlaceholder(
-        path.relative(
+        relativeQueuePath(
           this.plugin.settings.queueFolderPath,
           this.plugin.queue.queuePath
         )
