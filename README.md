@@ -6,7 +6,7 @@ Add notes and blocks to a queue and review them over time. Version **0.5.0** sup
 
 **[Download Incremental Writing 0.5.0 (.zip)](https://github.com/WinstonWolfie/incremental-writing/releases/download/0.5.0/obsidian-incremental-writing.zip)** · [All releases](https://github.com/WinstonWolfie/incremental-writing/releases)
 
-[Android, iPhone and iPad](#android-iphone-and-ipad) · [Desktop](#desktop) · [Upgrade](#upgrade) · [Try it](#try-it)
+[Android, iPhone and iPad](#android-iphone-and-ipad) · [Desktop via BRAT](#desktop) · [Manual ZIP](#manual-zip) · [Upgrade](#upgrade) · [Try it](#try-it)
 
 ### Android, iPhone and iPad
 
@@ -22,11 +22,29 @@ Use [BRAT](https://github.com/TfTHacker/obsidian42-brat) to install this fork di
 3. Select **Latest** (0.5.0 or newer), then tap **Add plugin**. In **Settings → Community plugins**, check that **Incremental Writing** is enabled.
 4. Open a note and [try the commands](#try-it). If the plugin still says desktop only, check its version. Release 0.4.2 and earlier require an upgrade.
 
-**Android manual option.** If your file manager can access your vault, enable hidden files and follow the [ZIP instructions](#desktop). On iPhone and iPad, use BRAT if Files hides `.obsidian`.
+**Android manual option.** If your file manager can access your vault, enable hidden files and follow the [ZIP instructions](#manual-zip). On iPhone and iPad, use BRAT if Files hides `.obsidian`.
 
 **Sharing a vault with desktop?** If your sync service already copied the plugin, check the installed version before installing again. If only notes sync, install the plugin on each device. Match the queue folder and filename exactly, including capitalization. Let the vault finish syncing before reviewing on another device.
 
 ### Desktop
+
+#### Install with BRAT
+
+On Windows, macOS and Linux, [BRAT](https://github.com/TfTHacker/obsidian42-brat) can install this fork and check for updates directly from GitHub. You can skip the ZIP download.
+
+1. Open the vault where you want to use Incremental Writing. Go to **Settings → Community plugins → Browse**, search for **BRAT**, then install and enable it.
+2. Open **Settings → BRAT → Add beta plugin** and paste the fork URL below.
+
+   ```text
+   https://github.com/WinstonWolfie/incremental-writing
+   ```
+
+3. Choose **Latest** to track new releases and click **Add plugin**.
+4. Go to **Settings → Community plugins** and confirm that **Incremental Writing** is enabled. Open the command palette with **Ctrl+P** or **Cmd+P** and run **Incremental Writing: Show queue status**.
+
+**Switching from a manual install?** Back up your queues and plugin settings, disable Incremental Writing and follow the steps above. BRAT writes to the same plugin folder and keeps `data.json`. Re-enable the plugin and verify that BRAT lists `WinstonWolfie/incremental-writing` with **Latest** selected. If BRAT already tracks this fork, use its update check instead of adding it again.
+
+#### Manual ZIP
 
 The linked ZIP is ready to use. GitHub's green **Code → Download ZIP** button downloads source code that requires a build. If you already have Incremental Writing, follow [Upgrade](#upgrade) below.
 
