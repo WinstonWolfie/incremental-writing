@@ -2,6 +2,8 @@
 
 Add notes and blocks to a queue and review them over time. Version **0.5.0** supports desktop, Android, iPhone and iPad with **Obsidian 1.14.4 or later**. Mobile support is new. Tests cover a simulated vault and phone-width browser layouts. Physical device testing is still pending.
 
+This project is vibed with **GPT-6.3 Astra**.
+
 ## Install
 
 **[Download Incremental Writing 0.5.0 (.zip)](https://github.com/WinstonWolfie/incremental-writing/releases/download/0.5.0/obsidian-incremental-writing.zip)** · [All releases](https://github.com/WinstonWolfie/incremental-writing/releases)
